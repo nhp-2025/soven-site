@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:05.355
+This is soven, a tool that helps newsrooms see who and what their reporting relies on.
+
+00:00:05.885 --> 00:00:08.960
+It sits beside the story, right in the browser.
+
+00:00:09.165 --> 00:00:10.975
+This newspaper is fictional.
+
+00:00:11.505 --> 00:00:15.861
+When a reporter opens a story, soven reads it and looks for the sources.
+
+00:00:16.391 --> 00:00:17.958
+Here is what it found.
+
+00:00:18.163 --> 00:00:20.094
+Nothing is added on its own.
+
+00:00:20.299 --> 00:00:25.290
+The reporter goes through the list and adds each name, along with the passage it came from.
+
+00:00:25.950 --> 00:00:30.341
+If a source is missed, the reporter can highlight the passage in the story.
+
+00:00:30.611 --> 00:00:34.936
+There is also a way to add a protected source, without recording a name.
+
+00:00:35.596 --> 00:00:40.767
+Next, the reporter picks the beat, and confirms that this is every source in the story.
+
+00:00:41.426 --> 00:00:45.487
+Halden Valley Water is named in the story, but not interviewed.
+
+00:00:45.627 --> 00:00:49.737
+So it is marked as only mentioned, and it isn't counted as a source.
+
+00:00:50.397 --> 00:00:53.701
+Raymond Castillo, its director, spoke on the record.
+
+00:00:53.971 --> 00:00:58.304
+The reporter fills in gender, race and age from what the source told them.
+
+00:00:58.444 --> 00:01:00.606
+The AI never fills these in.
+
+00:01:01.444 --> 00:01:04.549
+The City Council is only mentioned, too.
+
+00:01:04.949 --> 00:01:08.662
+Andrea Whitfield, a council member, spoke on the record.
+
+00:01:08.932 --> 00:01:14.075
+The AI suggests how each person fits into the story, and the reporter can change it.
+
+00:01:14.735 --> 00:01:18.551
+Lena Morrow is an attorney, speaking for Halden Legal Aid.
+
+00:01:18.756 --> 00:01:22.751
+That counts as one source: the person, not the organization.
+
+00:01:23.281 --> 00:01:26.990
+Any of these questions can be left blank if the source didn't say.
+
+00:01:27.704 --> 00:01:32.272
+And Denise Okafor is a renter, directly affected by the rate increase.
+
+00:01:32.932 --> 00:01:35.900
+One click saves it, and the story is documented.
+
+00:01:36.560 --> 00:01:40.917
+Here is the record: four sources, and two names that were only mentioned.
+
+00:01:41.317 --> 00:01:45.118
+Two sources speak for institutions, and two for the community.
+
+00:01:45.518 --> 00:01:50.957
+Gender, race and age are shown as counts, because four people are too few for percentages.
+
+00:01:51.617 --> 00:01:54.937
+And here is everyone in the story, in one place.
+
+00:01:55.272 --> 00:01:56.582
+That's soven.

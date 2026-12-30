@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>soven · Source Governance for Newsrooms</title>
-<meta name="description" content="soven is a browser extension that records the sources behind every story as reporters work. Reporters approve each record. The newsroom owns the repository.">
+<meta name="description" content="soven is a browser extension that records the people, organizations and documents behind every published story. Reporters approve each record. The newsroom owns the repository.">
 <link rel="canonical" href="https://usesoven.com/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600&display=swap">
@@ -16,14 +16,14 @@
 <meta property="og:site_name" content="soven">
 <meta property="og:url" content="https://usesoven.com/">
 <meta property="og:title" content="soven · Source Governance for Newsrooms">
-<meta property="og:description" content="Know who your newsroom quotes. A browser extension that records sources as reporters work, with a reporter approving every record.">
+<meta property="og:description" content="Know who and what your reporting relies on. A browser extension that records the sources behind every published story, with a reporter approving each one.">
 <meta property="og:image" content="https://usesoven.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="soven: source governance for newsrooms">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="soven · Source Governance for Newsrooms">
-<meta name="twitter:description" content="Know who your newsroom quotes. A browser extension that records sources as reporters work, with a reporter approving every record.">
+<meta name="twitter:description" content="Know who and what your reporting relies on. A browser extension that records the sources behind every published story, with a reporter approving each one.">
 <meta name="twitter:image" content="https://usesoven.com/og.jpg">
 
 <style>
@@ -31,16 +31,17 @@
 :root{
   --bg:#F9F7F4; --surface:#FFFFFF; --ink:#1F1D1B; --muted:#5F5A54; --line:#E4DFD8;
   --accent:#B3343B; --accent-ink:#FFFFFF; --accent-soft:#F4E4E3;
+  --c1:var(--accent); --c2:var(--ink); --c3:#DDA6A8; --c4:#CFC7BD;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#171514; --surface:#211E1C; --ink:#F2EEE9; --muted:#B4ADA5; --line:#38332F;
-    --accent:#E0646A; --accent-ink:#171514; --accent-soft:#3A2324;
+    --accent:#E0646A; --accent-ink:#171514; --accent-soft:#3A2324; --c4:#A39A90;
   }
 }
 :root[data-theme="dark"]{
   --bg:#171514; --surface:#211E1C; --ink:#F2EEE9; --muted:#B4ADA5; --line:#38332F;
-  --accent:#E0646A; --accent-ink:#171514; --accent-soft:#3A2324;
+  --accent:#E0646A; --accent-ink:#171514; --accent-soft:#3A2324; --c4:#A39A90;
 }
 
 *{box-sizing:border-box}
@@ -59,11 +60,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.15;margin:0}
 .hero{padding-top:56px;padding-bottom:64px}
 .eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
-.hero h1{font-size:clamp(38px,7vw,68px);max-width:14ch}
+.hero h1{font-size:clamp(38px,5.6vw,60px);max-width:14ch;text-wrap:balance}
 .hero p.lede{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:56ch;margin:24px 0 32px}
 .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;padding:14px 22px;border-radius:8px}
 .btn:hover{filter:brightness(1.08)}
-button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
 .btn:focus-visible,.nav-cta:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 section{padding:56px 0;border-top:1px solid var(--line)}
@@ -99,14 +99,64 @@ ul.checks strong{font-weight:600}
 .text-link{font-weight:600;text-decoration:none}
 .text-link:hover{text-decoration:underline}
 
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.tabs button{font:600 15px/1.2 Inter,system-ui,sans-serif;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.panel video,.panel .soon{display:block;width:100%;aspect-ratio:16/9;background:#1F1D1B}
-.panel .soon{display:grid;place-items:center;color:#B4ADA5;font-size:15px;text-align:center;padding:16px}
-.panel p{margin:0;padding:16px 20px;color:var(--muted);font-size:16px}
+.hero-grid{display:grid;gap:40px;align-items:center}
+@media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px}}
+.build{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.build p{margin:0;font-size:14px;color:var(--muted)}
+.stories{position:relative;height:118px;margin:10px 0 20px}
+.stories div{position:absolute;left:0;right:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:600 15px/1.3 "Playfair Display",Georgia,serif;animation:drop .6s ease backwards}
+.stories div:nth-child(1){top:0;margin:0 28px}
+.stories div:nth-child(2){top:32px;margin:0 14px;animation-delay:.5s}
+.stories div:nth-child(3){top:64px;animation-delay:1s}
+.stories span{display:flex;gap:5px;margin-top:6px}
+.stories i,.dots i{width:10px;height:10px;border-radius:50%;background:var(--c1)}
+i.b{background:var(--c2)!important}i.c{background:var(--c3)!important}
+.dots{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;height:124px;border-bottom:1px solid var(--line);margin:10px 0 6px;padding-bottom:6px}
+.dots div{display:flex;flex-direction:column-reverse;align-items:center;gap:5px}
+.dots i{animation:drop .45s ease backwards;animation-delay:calc(1.6s + var(--n)*.05s)}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;font-size:13px;color:var(--muted);text-align:center}
+@keyframes drop{from{opacity:0;transform:translateY(-22px)}}
+
+.hero .fits{margin:20px 0 0;font-size:15px;color:var(--muted)}
+.player{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.player video{display:block;width:100%;aspect-ratio:1600/856;background:#1F1D1B}
+.player p{margin:0;padding:16px 20px;color:var(--muted);font-size:16px}
+
+.pattern{background:var(--surface)}
+.pattern h2{font-size:clamp(32px,5.4vw,54px);margin-bottom:16px}
+.pattern h2 span{display:block;color:var(--accent)}
+.views{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.views button{font:600 15px/1.2 Inter,system-ui,sans-serif;min-height:44px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer}
+.views button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.views button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin-bottom:12px;min-height:23px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:7px}
+.bars{display:flex;gap:clamp(6px,2vw,20px);height:260px;transform-origin:bottom;transition:transform .9s ease}
+.bars.wait{transform:scaleY(0)}
+.bars>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.bars>div>div{flex-basis:0;min-height:0;border-radius:3px;font-size:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:flex-grow .6s ease}
+.axis{display:flex;gap:clamp(6px,2vw,20px);font-size:13px;color:var(--muted);margin-top:8px}.axis span{flex:1;text-align:center}
+.takeaway{font:600 clamp(20px,2.6vw,25px)/1.3 "Playfair Display",Georgia,serif;margin:22px 0 6px}
+.fine{font-size:14px;color:var(--muted);margin:0 0 40px}
+.tracks{display:grid;gap:0 48px;list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+@media (min-width:820px){.tracks{grid-template-columns:1fr 1fr}}
+.tracks li{padding:16px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.tracks strong{display:block;color:var(--ink);font:600 20px/1.3 "Playfair Display",Georgia,serif;margin-bottom:2px}
+
+.news{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+.news p{color:var(--muted);max-width:54ch;margin:0}
+.news{display:grid;gap:32px 56px}
+@media (min-width:820px){.news{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.news h2{font-size:clamp(32px,5.4vw,54px)}
+.news .eyebrow{color:var(--accent);margin-bottom:12px}
+.news .tag{color:var(--ink);font:600 21px/1.35 "Playfair Display",Georgia,serif;margin-bottom:14px}
+.mission{background:var(--accent);color:var(--accent-ink);border:0;padding:72px 0}
+.mission h2{font-size:clamp(20px,2.4vw,24px);margin-bottom:20px}
+.mission p{max-width:62ch;margin:0;font-size:18px}
+.mission .big{font:600 clamp(25px,3.6vw,38px)/1.28 "Playfair Display",Georgia,serif;max-width:30em;margin-bottom:24px}
+.join{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
+.join .btn{margin:6px 0 12px}.join .small{font-size:15px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
 footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
@@ -116,42 +166,61 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <header>
   <div class="wrap">
-    <a class="brand" href="/" aria-label="soven home"><img src="/favicon.svg" alt="" width="30" height="30">soven</a>
+    <a class="brand" href="/" aria-label="soven home"><img src="favicon.svg" alt="" width="30" height="30">soven</a>
     <a class="nav-cta" href="#pilot">Request a pilot →</a>
   </div>
 </header>
 
 <main>
-  <div class="wrap hero">
+  <div class="wrap hero hero-grid">
+   <div>
     <p class="eyebrow">Source governance for newsrooms</p>
-    <h1>Know who your newsroom quotes.</h1>
-    <p class="lede">soven is a browser extension that records the sources behind every story as reporters work. A reporter approves each record. Editors get a source repository the newsroom owns, and a clear picture of whose voices make it into the coverage.</p>
+    <h1>Know who and what your reporting relies on.</h1>
+    <p class="lede">soven is a browser extension that records the people, organizations and documents behind every published story. A reporter approves each record. Over time, those records become a source repository your newsroom owns and a clear picture of its sourcing.</p>
     <div class="actions">
       <a class="btn" href="#pilot">Request a pilot</a>
-      <a class="text-link" href="#demo">Watch it work ↓</a>
+      <a class="text-link" href="#demo">Watch the 2-minute demo ↓</a>
     </div>
+    <p class="fits">A browser extension for Chrome. It works beside your CMS, not inside it.</p>
+   </div>
+   <div class="build" role="img" aria-label="Illustration: three stories, each with its sources shown as dots, add up to a six-month chart of a newsroom's sources.">
+    <p>Each story adds a snapshot</p>
+    <div class="stories">
+     <div>Council approves water rate increase<span><i class="b"></i><i class="b"></i><i></i></span></div>
+     <div>Utility expands shutoff help<span><i class="b"></i><i class="b"></i><i></i><i class="c"></i></span></div>
+     <div>School board weighs bus route cuts<span><i class="b"></i><i></i><i></i><i class="c"></i></span></div>
+    </div>
+    <p>Snapshots add up to a pattern</p>
+    <div class="dots"><div><i class="b" style="--n:0"></i><i class="b" style="--n:1"></i><i class="a" style="--n:2"></i></div><div><i class="b" style="--n:3"></i><i class="b" style="--n:4"></i><i class="a" style="--n:5"></i><i class="c" style="--n:6"></i></div><div><i class="b" style="--n:7"></i><i class="b" style="--n:8"></i><i class="a" style="--n:9"></i><i class="c" style="--n:10"></i><i class="a" style="--n:11"></i></div><div><i class="b" style="--n:12"></i><i class="b" style="--n:13"></i><i class="a" style="--n:14"></i><i class="a" style="--n:15"></i><i class="c" style="--n:16"></i><i class="a" style="--n:17"></i></div><div><i class="b" style="--n:18"></i><i class="a" style="--n:19"></i><i class="a" style="--n:20"></i><i class="a" style="--n:21"></i><i class="c" style="--n:22"></i><i class="a" style="--n:23"></i><i class="c" style="--n:24"></i></div><div><i class="b" style="--n:25"></i><i class="a" style="--n:26"></i><i class="a" style="--n:27"></i><i class="a" style="--n:28"></i><i class="c" style="--n:29"></i><i class="a" style="--n:30"></i><i class="c" style="--n:31"></i><i class="a" style="--n:32"></i></div></div>
+    <div class="months"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+   </div>
   </div>
+
+  <section id="why">
+    <div class="wrap two">
+      <div>
+        <h2>Why It Matters</h2>
+        <p class="intro">Could your newsroom list who and what it relied on last month? Source governance means keeping that record and using it.</p>
+      </div>
+      <ul class="checks">
+        <li><strong>See who you're really hearing from,</strong> and which communities your coverage misses.</li>
+        <li><strong>Stop leaning on the same few sources</strong> by spotting over-reliance early.</li>
+        <li><strong>Keep source knowledge when reporters leave.</strong> The record stays with the newsroom.</li>
+        <li><strong>Show your work</strong> to the editors, funders and audiences who ask.</li>
+      </ul>
+    </div>
+  </section>
 
   <section id="demo">
     <div class="wrap">
       <h2>See It Work</h2>
-      <p class="intro">Three short clips of soven on a demo newsroom's published stories. The newsroom and the people in it are fictional.</p>
-      <div class="tabs" role="tablist" aria-label="soven demo clips">
-        <button role="tab" id="tab-capture" aria-controls="panel-capture" aria-selected="true">Capture and Approve</button>
-        <button role="tab" id="tab-match" aria-controls="panel-match" aria-selected="false" tabindex="-1">Match Repeat Sources</button>
-        <button role="tab" id="tab-repo" aria-controls="panel-repo" aria-selected="false" tabindex="-1">See the Repository</button>
-      </div>
-      <div class="panel" role="tabpanel" id="panel-capture" aria-labelledby="tab-capture">
-        <video controls playsinline preload="metadata"><source src="/media/soven-capture.mp4#t=0.5" type="video/mp4"></video>
-        <p>soven reads a published story and suggests each person quoted, with a confidence score on every field. The reporter confirms or corrects each one.</p>
-      </div>
-      <div class="panel" role="tabpanel" id="panel-match" aria-labelledby="tab-match" hidden>
-        <video controls playsinline preload="metadata"><source src="/media/soven-match.mp4#t=0.5" type="video/mp4"></video>
-        <p>When a source appears in a new story, soven links them to their existing record, and their answers carry forward.</p>
-      </div>
-      <div class="panel" role="tabpanel" id="panel-repo" aria-labelledby="tab-repo" hidden>
-        <video controls playsinline preload="metadata"><source src="/media/soven-repository.mp4#t=0.5" type="video/mp4"></video>
-        <p>Editors see every approved source in one place: who appears, how often, on or off the record, and institutional or community voices.</p>
+      <p class="intro">Follow one story from the published page to a finished source record, in two minutes.</p>
+      <div class="player">
+        <video controls playsinline preload="metadata" poster="media/soven-demo-poster.jpg" aria-label="soven demo, narrated, 1 minute 59 seconds">
+          <source src="media/soven-demo.mp4" type="video/mp4">
+          <track kind="captions" src="media/soven-demo.vtt" srclang="en" label="English" default>
+        </video>
+        <p>The newsroom and the people in it are fictional. The narration is AI-generated.</p>
       </div>
     </div>
   </section>
@@ -159,9 +228,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <section id="how">
     <div class="wrap">
       <h2>How It Works</h2>
-      <p class="intro">soven reads each published story and does the first pass. Reporters review and confirm, and nothing is saved without their approval.</p>
+      <p class="intro">For reporters, soven is a browser extension: a panel that opens beside the published story. It does the first pass, reporters review and confirm, and nothing is saved without their approval.</p>
       <ol class="steps">
-        <li><h3>Capture</h3><p>Reads the published story and suggests each person quoted, with role and context.</p></li>
+        <li><h3>Capture</h3><p>Reads the published story and suggests each source: people, organizations and documents.</p></li>
         <li><h3>Approve</h3><p>The reporter confirms or corrects each source. Every field the model fills in shows a confidence score.</p></li>
         <li><h3>Match</h3><p>soven recognizes sources the newsroom has used before and links them, so one person is one record across stories.</p></li>
         <li><h3>Report</h3><p>Editors see the newsroom's sourcing in one place: who appears, how often, and who's missing.</p></li>
@@ -169,18 +238,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     </div>
   </section>
 
-  <section id="editors">
-    <div class="wrap two">
-      <div>
-        <h2>What Editors See</h2>
-        <p class="intro">A newsroom-level rollup built from records reporters have already approved, not a one-time review that goes stale.</p>
-      </div>
-      <ul class="checks">
-        <li><strong>Repeat sources</strong> and how often the newsroom returns to them</li>
-        <li><strong>On- vs. off-record</strong> counts by beat and reporter</li>
-        <li><strong>Institutional vs. community voices</strong> in the coverage</li>
-        <li><strong>Representation</strong> across the people quoted, configured by the newsroom</li>
-        <li><strong>Gaps:</strong> communities and perspectives that never appear</li>
+  <section id="pattern" class="pattern">
+    <div class="wrap">
+      <h2>A source audit captures a moment. <span>soven captures the pattern.</span></h2>
+      <p class="intro">Every approved story adds a snapshot. Together, they build a record no single audit can.</p>
+      <div class="views" id="views" role="group" aria-label="Choose what to look at"></div>
+      <div class="key" id="key"></div>
+      <div class="bars" id="bars" role="img"></div>
+      <div class="axis" aria-hidden="true"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+      <p class="takeaway" id="takeaway" aria-live="polite" aria-atomic="true"></p>
+      <p class="fine">The month-by-month view is in development. Illustrative data from a fictional newsroom; percent of sources each month.</p>
+      <ul class="tracks">
+        <li><strong>Who you talk to</strong>New and repeat sources, and how often you return to each</li>
+        <li><strong>What role they play</strong>Community members, officials, experts, people directly affected</li>
+        <li><strong>What you agreed to</strong>On the record, background, not for attribution, off the record</li>
+        <li><strong>Who they say they are</strong>Gender, race or ethnicity, and age, only as sources report it</li>
+        <li><strong>What else you relied on</strong>Organizations, documents and data</li>
+        <li><strong>Where it happens</strong>The beat behind each story and its sources</li>
       </ul>
     </div>
   </section>
@@ -201,13 +275,36 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     </div>
   </section>
 
+  <section id="mission" class="mission">
+    <div class="wrap">
+      <h2>Why We Built soven</h2>
+      <p class="big">People are flooded with information. It's hard to tell persuasion from evidence-based journalism, and many people have stopped trying. We want to make the work behind journalism easier to see and understand.</p>
+      <p>That will take many people and many approaches. soven is one of them: it gives newsrooms a record of what their reporting rests on, so they can explain it to the public.</p>
+    </div>
+  </section>
+
   <section id="proof">
     <div class="wrap">
-      <h2>Built by Journalists, for Journalists</h2>
-      <p class="intro">soven was designed by an investigative reporter and shaped by working reporters, so it fits how newsrooms already work.</p>
+      <h2 style="margin-bottom:28px">Built by Journalists, for Journalists</h2>
       <div class="proof">
         <div><b>AI Journalism Lab, Craig Newmark Graduate School of Journalism, City University of New York (CUNY)</b><span>Built during the Lab’s 2026 Builders cohort.</span></div>
         <div><b>Nordic AI Journalism showcase</b><span>One of 4 projects selected from a cohort of 24, September 2026.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="newsletter">
+    <div class="wrap news">
+      <div>
+        <p class="eyebrow">The newsletter</p>
+        <h2>How Do They Know?</h2>
+        <p class="tag">Reporters show us what their stories are built on.</p>
+        <p>Each month, we take one news story apart with the reporter who wrote it: who they talked to, what records they found, and how they confirmed it.</p>
+      </div>
+      <div class="join">
+        <p class="tag">One story a month, and the reporter who can answer.</p>
+        <a class="btn" href="https://sourcegovernanceengine.substack.com/subscribe">Get the newsletter</a>
+        <p class="small">Free, from soven.</p>
       </div>
     </div>
   </section>
@@ -216,8 +313,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div class="wrap">
       <div class="cta">
         <h2>Run a Pilot</h2>
-        <p>A pilot starts with discovery sessions with your reporters and editors, then setup and training, two weeks of use, and a results report. Email <a href="mailto:hello@usesoven.com?subject=soven%20pilot"><strong>hello@usesoven.com</strong></a> with your newsroom’s name and what you’d like to learn about your sourcing, and we’ll set up a demo.</p>
-        <button class="btn" type="button" id="copy-email" data-email="hello@usesoven.com">Copy email address</button>
+        <p>A pilot starts with discovery sessions with your reporters and editors, then setup and training, two weeks of use, and a results report. Email <a href="mailto:hello@usesoven.com?subject=soven%20pilot&amp;body=Our%20newsroom%3A%20%0AWhat%20we%20need%3A%20%0AWhat%20we%27d%20like%20to%20learn%20about%20our%20sourcing%3A%20%0A"><strong>hello@usesoven.com</strong></a> with your newsroom’s needs and what you’d like to learn about your sourcing, and we’ll set up a demo.</p>
+        <a class="btn" href="mailto:hello@usesoven.com?subject=soven%20pilot&amp;body=Our%20newsroom%3A%20%0AWhat%20we%20need%3A%20%0AWhat%20we%27d%20like%20to%20learn%20about%20our%20sourcing%3A%20%0A">Email us about a pilot</a>
       </div>
     </div>
   </section>
@@ -226,40 +323,51 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <footer>
   <div class="wrap">
     <span>© 2026 Soven Labs · Atlanta, Georgia</span>
+    <a href="https://sourcegovernanceengine.substack.com/subscribe">Get the newsletter</a>
     <a href="mailto:hello@usesoven.com">hello@usesoven.com</a>
   </div>
 </footer>
 
 <script>
 (function(){
-  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
-  function show(t){
-    tabs.forEach(function(x){
-      var on=x===t, p=document.getElementById(x.getAttribute("aria-controls"));
-      x.setAttribute("aria-selected",on); x.tabIndex=on?0:-1; p.hidden=!on;
-      if(!on){var v=p.querySelector("video"); if(v) v.pause();}
+  var months=["July","August","September","October","November","December"],
+      ink=["var(--accent-ink)","var(--bg)","#1F1D1B","#1F1D1B"];
+  var views=[
+    {name:"New and Repeat",parts:["Repeat sources","New sources"],data:[[62,38],[60,40],[57,43],[51,49],[46,54],[42,58]],say:"Repeat sources fell from 62% to 42% as reporters found new people."},
+    {name:"Roles",parts:["Community members","Institutional","Experts","Other"],data:[[20,52,20,8],[22,50,20,8],[24,46,21,9],[28,42,21,9],[31,39,20,10],[34,36,20,10]],say:"Institutional sources went from 52% to 36% of the mix."},
+    {name:"Record Status",parts:["On the record","Background","Off the record"],data:[[78,14,8],[79,13,8],[82,11,7],[84,10,6],[86,9,5],[88,8,4]],say:"On-the-record sourcing rose from 78% to 88%."},
+    {name:"Age Range",parts:["Under 35","35 to 64","65 and older"],data:[[11,72,17],[12,71,17],[15,68,17],[17,65,18],[20,62,18],[22,59,19]],say:"Sources under 35 doubled, from 11% to 22%."},
+    {name:"Source Types",parts:["People","Organizations","Documents"],data:[[74,18,8],[72,18,10],[70,18,12],[68,17,15],[66,17,17],[64,16,20]],say:"Documents grew from 8% to 20% of sources."}
+  ];
+  var $=function(id){return document.getElementById(id)}, bars=$("bars");
+  views.forEach(function(v,i){
+    var b=document.createElement("button"); b.type="button"; b.textContent=v.name;
+    b.addEventListener("click",function(){show(i)}); $("views").appendChild(b);
+  });
+  bars.innerHTML=months.map(function(){
+    return "<div>"+ink.map(function(c,j){return '<div style="background:var(--c'+(j+1)+');color:'+c+'"></div>'}).join("")+"</div>";
+  }).join("");
+  function show(n){
+    var v=views[n];
+    [].forEach.call($("views").children,function(b,i){b.setAttribute("aria-pressed",i===n)});
+    $("key").innerHTML=v.parts.map(function(p,j){return '<span><i style="background:var(--c'+(j+1)+')"></i>'+p+"</span>"}).join("");
+    $("takeaway").textContent=v.say;
+    bars.setAttribute("aria-label",months.map(function(m,i){return m+": "+v.parts.map(function(p,j){return p+" "+v.data[i][j]+"%"}).join(", ")}).join("; "));
+    v.data.forEach(function(row,i){
+      ink.forEach(function(_,j){
+        var x=row[j]||0,e=bars.children[i].children[j];
+        e.style.display=x?"flex":"none"; e.style.flexGrow=x; e.textContent=x>=8?x+"%":"";
+      });
     });
   }
-  tabs.forEach(function(t,i){
-    t.addEventListener("click",function(){show(t)});
-    t.addEventListener("keydown",function(e){
-      var n=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;
-      if(n){var next=tabs[(i+n+tabs.length)%tabs.length]; show(next); next.focus(); e.preventDefault();}
-    });
-  });
-  // Until a clip is uploaded to /media/, show a placeholder instead of a broken player.
-  [].forEach.call(document.querySelectorAll(".panel video"),function(v){
-    function soon(){
-      if(!v.parentNode) return;
-      var d=document.createElement("div");
-      d.className="soon"; d.textContent="Demo video coming soon";
-      v.parentNode.replaceChild(d,v);
-    }
-    if(v.networkState===3){soon();return;} // already failed before this script ran
-    v.querySelector("source").addEventListener("error",soon);
-  });
+  show(0);
+  // Bars grow the first time they scroll into view.
+  if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+    bars.classList.add("wait");
+    var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){bars.classList.remove("wait");io.disconnect()}},{threshold:0});
+    io.observe($("key"));
+  }
 })();
-document.getElementById("copy-email").addEventListener("click",function(){var b=this,e=b.dataset.email;function done(){b.textContent="Copied: "+e;setTimeout(function(){b.textContent="Copy email address"},2500)}if(navigator.clipboard){navigator.clipboard.writeText(e).then(done,function(){prompt("Copy this address:",e)})}else{prompt("Copy this address:",e)}});
 </script>
 </body>
 </html>
